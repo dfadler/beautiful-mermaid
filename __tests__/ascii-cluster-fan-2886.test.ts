@@ -86,4 +86,63 @@ describe('cluster exit siblings go round the target (#2886)', () => {
       })
     }
   }
+
+  // Variants the samples do not cover: an unlabelled middle edge, wide labels, a second
+  // target dropping beside the cluster before or after the fan, another node in the
+  // gutter, and a graph whose fan would cross a node. Every label and arrowhead must stay.
+  const VARIANTS: Record<string, string> = {
+    'wide labels with a node in the gutter': `flowchart LR
+  subgraph S [Cluster]
+    a
+  end
+  Start --> S
+  S -->|first label| T
+  S -->|second| T
+  S --> T
+  S -->|fourth| T
+  S -->|fifth one| T
+  S -->|other| U
+  X --> T`,
+    'another exit before the fan': `flowchart LR
+  subgraph S [Cluster]
+    a
+  end
+  S -->|early| U
+  S -->|1| T
+  S -->|2| T
+  S -->|3| T
+  S -->|4| T
+  U --> V`,
+    'a node on the cluster row': `flowchart LR
+  subgraph S [Cluster]
+    a
+  end
+  a2[Wall] --> S
+  S -->|1| T
+  S -->|2| T
+  S -->|3| T
+  S -->|4| T
+  S -->|5| T
+  Q --> T
+  Q --> a2`,
+    'two siblings': `flowchart LR
+  subgraph S [Cluster]
+    a
+  end
+  S -->|1| T
+  S -->|2| T`,
+  }
+  for (const [name, src] of Object.entries(VARIANTS)) {
+    for (const dir of ['LR', 'RL'] as const) {
+      it(`${name} (${dir}) keeps every label and arrowhead`, () => {
+        const text = src.replace('flowchart LR', `flowchart ${dir}`)
+        const out = draw(text)
+        const labels = [...text.matchAll(/\|([^|]+)\|/g)].map((m) => m[1]!)
+        for (const l of labels) expect(out).toContain(l)
+        const edges = [...text.matchAll(/-->/g)].length
+        const heads = out.split(dir === 'LR' ? '►' : '◄').length - 1
+        expect(heads).toBeGreaterThanOrEqual(edges - 1)
+      })
+    }
+  }
 })
