@@ -619,6 +619,7 @@ function rerouteAroundStyleConflicts(
     hintedLane: edge.hintedLane,
     hintedFaces: edge.hintedFaces,
     gutterBack: edge.gutterBack,
+    clusterFan: edge.clusterFan,
   }
   try {
     for (let i = 0; i < MAX_STYLE_CONFLICT_REROUTES; i++) {
@@ -661,6 +662,7 @@ function rerouteAroundStyleConflicts(
         hintedLane,
         hintedFaces,
         gutterBack,
+        clusterFan,
       } = edge
       determinePath(graph, edge)
       // With the conflict cell blocked, no clear route may remain, and
@@ -693,6 +695,7 @@ function rerouteAroundStyleConflicts(
           hintedLane,
           hintedFaces,
           gutterBack,
+          clusterFan,
         })
         return
       }

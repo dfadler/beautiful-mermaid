@@ -239,7 +239,14 @@ function hasClusterFan(graph: MermaidGraph): boolean {
   ) {
     return false
   }
-  const clusters = new Set(graph.subgraphs.map((sg) => sg.id))
+  const clusters = new Set<string>()
+  const collect = (sgs: MermaidGraph['subgraphs']): void => {
+    for (const sg of sgs) {
+      clusters.add(sg.id)
+      collect(sg.children)
+    }
+  }
+  collect(graph.subgraphs)
   const counts = new Map<string, number>()
   for (const e of graph.edges) {
     if (!clusters.has(e.source)) continue
