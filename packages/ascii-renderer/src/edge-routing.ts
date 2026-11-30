@@ -2704,9 +2704,8 @@ export function determinePath(graph: AsciiGraph, edge: AsciiEdge): void {
 
   // A sibling exit that mermaid draws round its target (cluster-fans.ts).
   if (edge.clusterFan) {
-    const fan = buildClusterFanRoute(graph, edge)
+    const fan = buildClusterFanRoute(edge)
     if (
-      fan &&
       interiorCellsClearOfNodes(graph, pathCells(fan.path), [
         edge.from,
         edge.to,

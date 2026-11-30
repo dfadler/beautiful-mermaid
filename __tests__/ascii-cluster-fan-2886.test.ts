@@ -15,6 +15,7 @@ import { renderMermaidSVG } from '../packages/svg-renderer/src/index.ts'
 import { samples } from '../samples/samples-data.ts'
 import { asciiLayoutProvider } from '../src/ascii-layout-provider.ts'
 import { readGrid } from '../scripts/lib/ascii-topology.ts'
+import { splitSiblings } from '../packages/ascii-renderer/src/cluster-fans.ts'
 
 const source = (name: string, dir: 'LR' | 'RL'): string =>
   samples
@@ -163,5 +164,109 @@ describe('cluster exit siblings go round the target (#2886)', () => {
     const early = lines.find((l) => l.includes('early'))!
     const wall = lines.find((l) => l.includes('├─┼'))!.indexOf('┼')
     expect(early.indexOf('┌')).toBe(wall + 1)
+  })
+
+  describe('splitSiblings', () => {
+    const T = true
+    const F = false
+    it('splits siblings that all go round into a leading half over and the rest under', () => {
+      expect(splitSiblings([T, T, T, T])).toEqual({ over: 2, under: 2 })
+      expect(splitSiblings([T, T, T])).toEqual({ over: 2, under: 1 })
+    })
+    it('keeps the straight ones in the middle, the leading round ones over and the trailing ones under', () => {
+      expect(splitSiblings([T, T, F, T, T])).toEqual({ over: 2, under: 2 })
+      expect(splitSiblings([T, F, F, T])).toEqual({ over: 1, under: 1 })
+    })
+    it('allows a fan with only an over side or only an under side', () => {
+      expect(splitSiblings([T, T, F])).toEqual({ over: 2, under: 0 })
+      expect(splitSiblings([F, T, T])).toEqual({ over: 0, under: 2 })
+    })
+    it('refuses a round sibling between straight ones, which would cross them', () => {
+      expect(splitSiblings([T, F, T, F, T])).toBeNull()
+    })
+    it('refuses fewer than two round siblings', () => {
+      expect(splitSiblings([F, F, F])).toBeNull()
+      expect(splitSiblings([T, F, F])).toBeNull()
+      expect(splitSiblings([F, F, T])).toBeNull()
+    })
+  })
+
+  // Real inputs that reach each way a fan is refused or shaped, found by fuzzing the
+  // shapes around a cluster with edges to one target.
+  const HEAD = `flowchart LR
+  subgraph S [Cluster]
+    a
+  end
+`
+  const sibs = (n: number): string =>
+    Array.from({ length: n }, (_, i) => `  S -->|${i + 1}| T`).join('\n')
+  const SHAPES: Record<
+    string,
+    { src: string; labels: number; heads?: number }
+  > = {
+    'a target behind the cluster': {
+      src: `${HEAD}  Start --> T\n  T --> S\n${sibs(4)}`,
+      labels: 4,
+    },
+    'a round sibling between straight ones': {
+      src: `${HEAD}  S --> U\n  S --> U\n${sibs(3)}`,
+      labels: 3,
+      heads: 5,
+    },
+    'only siblings going over the target': {
+      src: `${HEAD}  T --> a\n${sibs(5)}`,
+      labels: 5,
+      heads: 6,
+    },
+    'only siblings going under the target': {
+      src: `${HEAD}  S --> Y\n  S -->|1| T\n  S -->|2| T\n  S -->|3| T\n  S --> V\n  S -->|4| T\n  S -->|5| T\n  S --> U\n  S -->|6| T`,
+      labels: 6,
+      heads: 9,
+    },
+    'a fan whose route another node blocks': {
+      src: `${HEAD}  S --> U\n  U --> V\n  V --> T\n${sibs(3)}`,
+      labels: 3,
+      heads: 6,
+    },
+  }
+  for (const [name, c] of Object.entries(SHAPES)) {
+    it(`${name} keeps every label (and an arrowhead per edge where each has its own)`, () => {
+      const out = draw(c.src)
+      for (let i = 1; i <= c.labels; i++) expect(out).toContain(String(i))
+      if (c.heads !== undefined)
+        expect([...out].filter((ch) => '►◄▲▼'.includes(ch)).length).toBe(
+          c.heads,
+        )
+    })
+  }
+
+  it('a target behind the cluster takes no fan: nothing runs through its box', () => {
+    const out = draw(SHAPES['a target behind the cluster']!.src)
+    // The Start -> T stroke stays a plain arrow across the gap; a fan planned there
+    // would draw its runs through T and the cluster.
+    expect(out.split('\n').find((l) => l.includes('Start'))).not.toContain('┼')
+  })
+
+  it('siblings only going over the target all run above its top border', () => {
+    const lines = draw(
+      SHAPES['only siblings going over the target']!.src,
+    ).split('\n')
+    const top = lines.findIndex(
+      (l) => /┌─+┐\s*$/.test(l) && !l.includes('Cluster') && !l.startsWith('┌'),
+    )
+    for (const label of ['1', '2', '3']) {
+      expect(lines.findIndex((l) => l.includes(`─${label}─`))).toBeLessThan(top)
+    }
+  })
+
+  it('siblings only going under the target reach it from below', () => {
+    const lines = draw(
+      SHAPES['only siblings going under the target']!.src,
+    ).split('\n')
+    const t = lines.findIndex((l) => /│ T │/.test(l))
+    const rows = ['4', '5', '6'].map((d) =>
+      lines.findIndex((l) => l.includes(d)),
+    )
+    for (const r of rows) expect(r).toBeGreaterThan(t)
   })
 })

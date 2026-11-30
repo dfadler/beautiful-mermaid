@@ -86,33 +86,42 @@ export function planClusterFans(graph: AsciiGraph): void {
   for (const fan of findClusterFans(graph)) planGroup(graph, fan)
 }
 
+/**
+ * Which siblings go over the target and which under, from whether each goes round
+ * it (its bend is beside the target): the leading round ones go over, the trailing
+ * ones under, and the ones that do not stay straight between them. `null` when a
+ * round one lies between straight ones (it would have to cross them) or fewer than
+ * two go round.
+ */
+export function splitSiblings(
+  round: readonly boolean[],
+): { over: number; under: number } | null {
+  const straight = round.flatMap((r, i) => (r ? [] : [i]))
+  if (straight.length === 0) {
+    const half = Math.ceil(round.length / 2)
+    return { over: half, under: round.length - half }
+  }
+  const first = straight[0]!
+  const last = straight[straight.length - 1]!
+  if (round.slice(first, last + 1).some(Boolean)) return null
+  const under = round.length - 1 - last
+  return first + under < 2 ? null : { over: first, under }
+}
+
 function analyse(graph: AsciiGraph, group: AsciiEdge[]): FanGroup | null {
   if (group.length < FAN_MIN_SIBLINGS) return null
   const from = group[0]!.from
   const to = group[0]!.to
-  if (group.some((e) => e.from !== from)) return null
   const a = requireGridCoord(from)
   const t = requireGridCoord(to)
   // The rise column needs a gutter of its own between the cluster and the target.
   if (t.x - 1 < a.x + 3) return null
   const goesRound = (e: AsciiEdge): boolean =>
     (bendOf(graph, e) ?? 0) >= FAN_MIN_BEND
-  const straight = group.flatMap((e, i) => (goesRound(e) ? [] : [i]))
-  let over: AsciiEdge[]
-  let under: AsciiEdge[]
-  if (straight.length > 0) {
-    const first = straight[0]!
-    const last = straight[straight.length - 1]!
-    // A stroke past the straight ones' span would have to cross them.
-    if (group.slice(first, last + 1).some(goesRound)) return null
-    over = group.slice(0, first)
-    under = group.slice(last + 1)
-  } else {
-    const half = Math.ceil(group.length / 2)
-    over = group.slice(0, half)
-    under = group.slice(half)
-  }
-  if (over.length + under.length < 2) return null
+  const split = splitSiblings(group.map(goesRound))
+  if (!split) return null
+  const over = group.slice(0, split.over)
+  const under = group.slice(group.length - split.under)
 
   // Another exit of the cluster, to a target further on, drops beside the
   // cluster before any of the fan's, so the fan's rises give way to it: below
@@ -171,6 +180,7 @@ function planGroup(graph: AsciiGraph, fan: FanGroup): void {
       slot,
       count: over.length,
       bias: bias(above),
+      target: to,
     }
   })
   // The last sibling is the outermost under the target.
@@ -180,6 +190,7 @@ function planGroup(graph: AsciiGraph, fan: FanGroup): void {
       slot: under.length - 1 - i,
       count: under.length,
       bias: bias(below),
+      target: to,
     }
   })
   for (const e of [...above, ...below]) {
@@ -195,52 +206,32 @@ export interface ClusterFanRoute {
   labelSegment: [GridCoord, GridCoord]
 }
 
-/** The six-point route of a tagged fan edge, from the grid as `planClusterFans` left it. */
-export function buildClusterFanRoute(
-  graph: AsciiGraph,
-  edge: AsciiEdge,
-): ClusterFanRoute | null {
-  const fan = edge.clusterFan
-  if (!fan) return null
+/**
+ * The route of a tagged fan edge, from the grid as `planClusterFans` left it: the
+ * tracks it runs on were inserted there, so the rise column (one cell past the
+ * cluster's wall, two columns before the target) lies clear of the stand-in.
+ */
+export function buildClusterFanRoute(edge: AsciiEdge): ClusterFanRoute {
+  const fan = edge.clusterFan!
   const a = requireGridCoord(edge.from)
   const t = requireGridCoord(edge.to)
   const from = gridCoordDirection(a, Right)
   const to = gridCoordDirection(t, Left)
-  const rise = t.x - 3
+  // The fan target's rise column, whichever target this exit goes to.
+  const rise = requireGridCoord(fan.target).x - 3
   const drop = t.x - 1
-  if (fan.side === 'beside') {
-    const rise = requireGridCoord(fan.target ?? edge.to).x - 3
-    if (rise <= from.x) return null
-    const to = gridCoordDirection(requireGridCoord(edge.to), Left)
-    const path: GridCoord[] = [
-      from,
-      { x: rise, y: from.y },
-      { x: rise, y: to.y },
-      to,
-    ]
-    return {
-      path,
-      startDir: Right,
-      endDir: Left,
-      labelSegment: [path[2]!, path[3]!],
-    }
-  }
   const row = fan.side === 'over' ? t.y - 1 : t.y + 3
-  if (
-    rise <= from.x ||
-    !graph.rowHeight.has(row) ||
-    !graph.columnWidth.has(drop)
-  ) {
-    return null
-  }
-  const path: GridCoord[] = [
-    from,
-    { x: rise, y: from.y },
-    { x: rise, y: row },
-    { x: drop, y: row },
-    { x: drop, y: to.y },
-    to,
-  ]
+  const path: GridCoord[] =
+    fan.side === 'beside'
+      ? [from, { x: rise, y: from.y }, { x: rise, y: to.y }, to]
+      : [
+          from,
+          { x: rise, y: from.y },
+          { x: rise, y: row },
+          { x: drop, y: row },
+          { x: drop, y: to.y },
+          to,
+        ]
   return {
     path,
     startDir: Right,

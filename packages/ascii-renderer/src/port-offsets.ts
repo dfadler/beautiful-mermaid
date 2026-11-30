@@ -1404,25 +1404,28 @@ function spreadClusterFanRuns(
   graph: AsciiGraph,
   result: Map<AsciiEdge, PortShift>,
 ): void {
-  // The leftmost rise column: an exit that drops beside the cluster takes it.
-  const left = Math.min(
-    0,
-    ...graph.edges.flatMap((e) =>
-      e.clusterFan && e.clusterFan.side !== 'beside'
-        ? [
-            FAN_PITCH * (e.clusterFan.slot - (e.clusterFan.count - 1) / 2) +
-              e.clusterFan.bias,
-          ]
-        : [],
-    ),
-  )
+  // Where each over or under exit's rise sits from the track's middle (negative: further left).
+  const rises = graph.edges.flatMap((e) => {
+    const f = e.clusterFan
+    return f && f.side !== 'beside'
+      ? [
+          {
+            target: f.target,
+            at: FAN_PITCH * (f.slot - (f.count - 1) / 2) + f.bias,
+          },
+        ]
+      : []
+  })
   for (const e of graph.edges) {
     const fan = e.clusterFan
     if (!fan) continue
-    const shift = result.get(e) ?? { start: 0, end: 0 }
+    const shift: PortShift = { start: 0, end: 0, ...result.get(e) }
     if (fan.side === 'beside') {
-      if (e.path.length !== 4) continue
-      const x = left - (left === 0 ? 0 : 0)
+      // The fan's leftmost rise column: an exit that drops beside the cluster takes it.
+      const x = Math.min(
+        0,
+        ...rises.filter((r) => r.target === fan.target).map((r) => r.at),
+      )
       shift.points = [
         { x: 0, y: 0 },
         { x, y: 0 },
@@ -1432,7 +1435,6 @@ function spreadClusterFanRuns(
       result.set(e, shift)
       continue
     }
-    if (e.path.length !== 6) continue
     // Negative for the outermost slot.
     const o = FAN_PITCH * (fan.slot - (fan.count - 1) / 2) + fan.bias
     const run = fan.side === 'over' ? o - fan.bias : -(o - fan.bias)
