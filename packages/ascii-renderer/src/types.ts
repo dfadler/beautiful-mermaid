@@ -318,6 +318,8 @@ export interface AsciiEdge {
     count: number
     /** Columns the rise moves right, past an exit that drops beside the cluster first. */
     bias: number
+    /** For `beside`: the fan's target, whose rise column the exit shares. */
+    target?: AsciiNode
   }
   /** determinePath wanted this self-loop on its top face but the first row has no room above (#2100). */
   loopTopWanted?: boolean

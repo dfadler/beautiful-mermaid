@@ -183,7 +183,7 @@ function planGroup(graph: AsciiGraph, fan: FanGroup): void {
     }
   })
   for (const e of [...above, ...below]) {
-    e.clusterFan = { side: 'beside', slot: 0, count: 1, bias: 0 }
+    e.clusterFan = { side: 'beside', slot: 0, count: 1, bias: 0, target: to }
   }
 }
 
@@ -209,6 +209,7 @@ export function buildClusterFanRoute(
   const rise = t.x - 3
   const drop = t.x - 1
   if (fan.side === 'beside') {
+    const rise = requireGridCoord(fan.target ?? edge.to).x - 3
     if (rise <= from.x) return null
     const to = gridCoordDirection(requireGridCoord(edge.to), Left)
     const path: GridCoord[] = [

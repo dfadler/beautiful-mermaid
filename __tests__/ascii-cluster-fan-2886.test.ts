@@ -139,7 +139,7 @@ describe('cluster exit siblings go round the target (#2886)', () => {
         const out = draw(text)
         const labels = [...text.matchAll(/\|([^|]+)\|/g)].map((m) => m[1]!)
         for (const l of labels) expect(out).toContain(l)
-        const edges = [...text.matchAll(/-->/g)].length
+        const edges = text.split('-->').length - 1
         const heads = out.split(dir === 'LR' ? '►' : '◄').length - 1
         expect(heads).toBeGreaterThanOrEqual(edges - 1)
       })
