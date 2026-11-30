@@ -145,4 +145,14 @@ describe('cluster exit siblings go round the target (#2886)', () => {
       })
     }
   }
+
+  it('an exit to another column drops in the fan target’s rise column, not across the fan', () => {
+    const src = VARIANTS['another exit before the fan']!
+    const edges = withHints(() => readGrid(src).edges)
+    const early = edges.find((e) => e.to === 'U' && e.from === 'S')!
+    const fan = edges.filter((e) => e.to === 'T' && e.from === 'S')
+    // It turns beside the cluster, before every run of the fan, and the fan still drops beside T.
+    expect(early.bend).toBeDefined()
+    for (const e of fan) expect(early.bend!).toBeLessThanOrEqual(e.bend ?? 1)
+  })
 })
