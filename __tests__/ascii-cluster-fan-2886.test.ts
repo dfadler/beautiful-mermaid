@@ -57,7 +57,7 @@ describe('cluster exit siblings go round the target (#2886)', () => {
         const top = lines.findLastIndex((l, i) => i < middle && l[at] === '┌')
         const bottom = lines.findIndex((l, i) => i > middle && l[at] === '└')
         const rowOf = (label: string): number =>
-          lines.findIndex((l) => new RegExp(`─${label}─`).test(l))
+          lines.findIndex((l) => l.includes(`─${label}─`))
         // The first sibling's run is above T's top border, the last one's below its bottom.
         expect(rowOf('1')).toBeLessThan(top)
         expect(rowOf(String(n))).toBeGreaterThan(bottom)

@@ -75,7 +75,7 @@ export function fanExitRows(graph: AsciiGraph, node: AsciiNode): number {
   for (const fan of findClusterFans(graph)) {
     const edges = [...fan.over, ...fan.under]
     if (edges[0]?.from !== node) continue
-    ends = edges.length + fan.above.length + fan.below.length
+    ends += edges.length + fan.above.length + fan.below.length
   }
   return ends === 0 ? 0 : 2 * ends + 1
 }
@@ -209,6 +209,7 @@ export function buildClusterFanRoute(
   const rise = t.x - 3
   const drop = t.x - 1
   if (fan.side === 'beside') {
+    if (rise <= from.x) return null
     const to = gridCoordDirection(requireGridCoord(edge.to), Left)
     const path: GridCoord[] = [
       from,

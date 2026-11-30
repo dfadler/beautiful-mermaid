@@ -3185,8 +3185,8 @@ export function createMapping(graph: AsciiGraph): void {
   // common flow-side stub — see cluster-boundary.ts. Needs the lane tags
   // above (parallel-lane edges keep lane routing) and the final node
   // placement, and runs before any edge is routed.
-  planClusterExits(graph)
   planClusterFans(graph)
+  planClusterExits(graph)
 
   // Analyze edges for bundling (parallel links like A & B --> C)
   // This groups edges that share sources or targets for cleaner visualization

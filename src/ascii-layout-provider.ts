@@ -253,7 +253,7 @@ export const asciiLayoutProvider: AsciiLayoutProvider = {
   graph: (graph) =>
     attempt(() => {
       // mermaid@12.3.0 draws flowchart node labels at 16px and boxes edge labels at 16px.
-      const mermaidSizes = graph.stateDiagram
+      const mermaidSizes = !hasClusterFan(graph)
         ? {}
         : { fontSizes: { nodeLabel: 16 }, layoutEdgeLabelFontSize: 16 }
       const real = layoutFlowchartSync(graph, {

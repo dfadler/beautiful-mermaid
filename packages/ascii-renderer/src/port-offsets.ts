@@ -1437,13 +1437,15 @@ function spreadClusterFanRuns(
     const o = FAN_PITCH * (fan.slot - (fan.count - 1) / 2) + fan.bias
     const run = fan.side === 'over' ? o - fan.bias : -(o - fan.bias)
     const drop = -(o - fan.bias)
+    // Keep the end shifts earlier placing gave (a diamond's slant).
+    const prior = shift.points
     shift.points = [
-      { x: 0, y: 0 },
+      { x: prior?.[0]?.x ?? 0, y: 0 },
       { x: o, y: 0 },
       { x: o, y: run },
       { x: drop, y: run },
       { x: drop, y: 0 },
-      { x: 0, y: 0 },
+      { x: prior?.[5]?.x ?? 0, y: 0 },
     ]
     result.set(e, shift)
   }
