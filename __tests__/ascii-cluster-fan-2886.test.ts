@@ -146,13 +146,22 @@ describe('cluster exit siblings go round the target (#2886)', () => {
     }
   }
 
-  it('an exit to another column drops in the fan target’s rise column, not across the fan', () => {
-    const src = VARIANTS['another exit before the fan']!
-    const edges = withHints(() => readGrid(src).edges)
-    const early = edges.find((e) => e.to === 'U' && e.from === 'S')!
-    const fan = edges.filter((e) => e.to === 'T' && e.from === 'S')
-    // It turns beside the cluster, before every run of the fan, and the fan still drops beside T.
-    expect(early.bend).toBeDefined()
-    for (const e of fan) expect(early.bend!).toBeLessThanOrEqual(e.bend ?? 1)
+  it('an exit to another column rises in the fan target’s rise column, just past the wall', () => {
+    // U lies beyond T, so its own target column is not T's: the exit must still share T's rise column.
+    const src = `flowchart LR
+  subgraph S [Cluster]
+    a
+  end
+  S -->|early| U
+  S -->|1| T
+  S -->|2| T
+  S -->|3| T
+  S -->|4| T
+  T --> V
+  V --> U`
+    const lines = draw(src).split('\n')
+    const early = lines.find((l) => l.includes('early'))!
+    const wall = lines.find((l) => l.includes('├─┼'))!.indexOf('┼')
+    expect(early.indexOf('┌')).toBe(wall + 1)
   })
 })
