@@ -554,3 +554,62 @@ describe('realBendLine and measureRealBends (#3234)', () => {
     expect(c).toMatchObject({ realBends: 0, unscored: 3 })
   })
 })
+
+describe('real-bend branches (#3234)', () => {
+  const P = (...xy: [number, number][]) => xy.map(([x, y]) => ({ x, y }))
+  it('has no run for a route with no flow span, and picks the first run when real is longest there', () => {
+    expect(runsOf(P([0, 0], [0, 50]), true)).toBeUndefined()
+    const real = runsOf(
+      P([0, 0], [10, 0], [10, 90], [50, 90], [50, 20], [60, 20]),
+      true,
+    )!
+    const drawn = runsOf(
+      P([0, 0], [20, 0], [20, 10], [40, 10], [40, 30], [60, 30]),
+      true,
+    )!
+    expect(sameRun(real, drawn)).toBe(drawn[0])
+  })
+  it('skips a hint with no drawn edge, and reads a U route and a vertical flow', () => {
+    const hints: AsciiLayoutHints = {
+      nodes: new Map(),
+      edges: [
+        {
+          index: 0,
+          from: 'X',
+          to: 'Y',
+          start: { face: 'B', order: 0 },
+          end: { face: 'T', order: 0 },
+        },
+      ],
+    }
+    expect(
+      compareRealBends([], hints, [P([0, 0], [10, 0])], true).realBends,
+    ).toBe(0)
+    const u = P([0, 0], [10, 0], [10, 90], [50, 90], [50, 20], [60, 20])
+    const grid = [
+      {
+        from: 'X',
+        to: 'Y',
+        start: [],
+        end: [],
+        arrows: 1,
+        runs: runsOf(u, false),
+      },
+    ]
+    expect(compareRealBends(grid, hints, [u], false).realBends).toBe(1)
+  })
+})
+
+describe('measureRealBends directions (#3234)', () => {
+  it.each(['RL', 'TD'])('reads %s flow', async (dir) => {
+    const oracle = (async () => ({ dir, nodes: [], edges: [] })) as never
+    const c = await measureRealBends(
+      `flowchart ${dir}\n  A --> B`,
+      { close: async () => {} } as never,
+      'x',
+      [],
+      oracle,
+    )
+    expect(c.unscored).toBe(1)
+  })
+})
