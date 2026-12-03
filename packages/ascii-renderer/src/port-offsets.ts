@@ -1034,7 +1034,13 @@ function longerRisers(
       })
     )
       continue
-    result.set(edge, { ...shift, start: next })
+    // A diamond's slant lies one cell deeper on the new row: the stroke starts
+    // on the slant there, as `applyOffsets` places it.
+    const points = shift.points
+    if (run.node.shape === 'diamond' && points) {
+      points[0]!.x += slantDepth(run, next) - slantDepth(run, shift.start)
+    }
+    result.set(edge, { ...shift, start: next, points })
   }
 }
 
