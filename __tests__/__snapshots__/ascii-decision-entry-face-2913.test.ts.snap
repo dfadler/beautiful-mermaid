@@ -225,8 +225,8 @@ exports[`a decision’s entry face gives three ends a cell each (#2913) > LR: sn
              │         │ │   │              │     │        ╱    ╲                    
              │         ├─┘   │              │     └─────►╱        ╲                  
           ┌─►│ develop ├────►│  feature/ui  ├─────────►< PR Review  >                
-          │  │         │◄─┐  │              │     ┌──────╲        ╱                  
-          │  │         ├─┐│  │              │     │        ╲    ╱                    
+          │  │         │◄─┐  │              │            ╲        ╱                  
+          │  │         ├─┐│  │              │     ┌────────╲    ╱                    
           │  └─────────┘ ││  └──────────────┘     │          ╲╱                      
           │              ││                       │                                  
           │              ││                       │                                  
@@ -376,8 +376,8 @@ exports[`a decision’s entry face gives three ends a cell each (#2913) > RL: sn
                     ╱    ╲        │     │              │   │ │         │             
                   ╱        ╲◄─────┘     │              │   └─┤         │             
                 < PR Review  >◄─────────┤  feature/ui  │◄────┤ develop │◄─┐          
-                  ╲        ╱──────┐     │              │  ┌─►│         │  │          
-                    ╲    ╱        │     │              │  │┌─┤         │  │          
+                  ╲        ╱            │              │  ┌─►│         │  │          
+                    ╲    ╱────────┐     │              │  │┌─┤         │  │          
                       ╲╱          │     └──────────────┘  ││ └─────────┘  │          
                                   │                       ││              │          
                                   │                       ││              │          
