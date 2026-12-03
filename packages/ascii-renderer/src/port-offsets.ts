@@ -978,8 +978,64 @@ function computePortShifts(graph: AsciiGraph): Map<AsciiEdge, PortShift> {
   spreadFaceLaneRuns(graph, result)
   spreadClusterFanRuns(graph, result)
   nestDecisionDuplicates(graph, diamond, result)
-  if (graph.edgeHints) planJogRows(graph, result)
+  if (graph.edgeHints) {
+    longerRisers(graph, result)
+    planJogRows(graph, result)
+  }
   return result
+}
+
+/**
+ * A back edge ELK bends beside its target (`AsciiEdgeHint.bend` past the middle)
+ * has the riser the longer vertical leg. Its two ends often share one grid row
+ * (the source and the hub snap to a slot), so the jog and the riser come out as
+ * long as each other and read as bending beside the source. Real mermaid has its
+ * ports a few pixels apart; move the source's port one cell toward the run, where
+ * the face has a free cell for it (#3230).
+ */
+function longerRisers(
+  graph: AsciiGraph,
+  result: Map<AsciiEdge, PortShift>,
+): void {
+  if (graph.config.graphDirection !== 'LR') return
+  for (const edge of graph.edges) {
+    const p = edge.path
+    const bend = graph.edgeHints?.get(edge)?.bend
+    if (
+      bend === undefined ||
+      bend < 0.5 ||
+      !edge.hintedFaces ||
+      edge.parallelLane ||
+      p.length !== 6 ||
+      p[0]!.x <= p[5]!.x ||
+      p[0]!.y !== p[1]!.y ||
+      p[2]!.y === p[1]!.y
+    )
+      continue
+    const run = startRun(edge)
+    const shift = result.get(edge)
+    if (!run || run.axis !== 'h' || run.side !== 'left' || !shift) continue
+    const d = drawnPath(graph, edge, shift)
+    const jog = Math.abs(d[2]!.y - d[1]!.y)
+    if (Math.abs(d[4]!.y - d[3]!.y) > jog || jog < 2) continue
+    const next = shift.start + sign(d[2]!.y - d[1]!.y)
+    const geo = portGeometry(graph, run)
+    const row = d[0]!.y + sign(d[2]!.y - d[1]!.y)
+    if (
+      !geo ||
+      !attachesAt(run, geo.centre + next, geo, true) ||
+      graph.edges.some((o) => {
+        if (o === edge) return false
+        const od = drawnPath(graph, o, result.get(o))
+        return (
+          (o.from === edge.from && od[0]!.y === row) ||
+          (o.to === edge.from && od[od.length - 1]!.y === row)
+        )
+      })
+    )
+      continue
+    result.set(edge, { ...shift, start: next })
+  }
 }
 
 /**
