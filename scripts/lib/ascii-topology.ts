@@ -28,6 +28,7 @@ import {
 } from '../../src/ascii-layout-provider.ts'
 import { layoutFlowchartSync } from '@zombie-mermaid/svg-renderer'
 import { oracleLayout } from './oracle-layout.ts'
+import { startRealMermaid } from './real-mermaid.ts'
 import type { RealMermaidSession } from './real-mermaid.ts'
 
 export const GRID_TOLERANCE = 1
@@ -526,6 +527,56 @@ export async function measureRealBends(
     (h) => h.from !== h.to && !routes[h.index],
   ).length
   return { ...c, unscored }
+}
+
+export const pct = (a: number, b: number): string =>
+  `${a}/${b} (${b ? ((100 * a) / b).toFixed(1) : '-'}%)`
+
+/**
+ * The `bend sides (real)` gate line for flowchart `list` entries. Real mermaid
+ * needs headless Chromium; without it the line says SKIPPED, it never reads as
+ * a pass. `unscored` and render failures are shown on the line.
+ */
+export async function realBendLine(
+  list: { title: string; source: string }[],
+): Promise<string> {
+  let session: RealMermaidSession
+  try {
+    session = await startRealMermaid()
+  } catch (err) {
+    return `bend sides (real) SKIPPED: headless Chromium unavailable (${String(err).split('\n')[0]}); run \`pnpm exec playwright install chromium\``
+  }
+  let ok = 0
+  let n = 0
+  let unscored = 0
+  let failed = 0
+  for (const [k, e] of list.filter((e) => isFlowchart(e.source)).entries()) {
+    const misses: string[] = []
+    try {
+      const c = await measureRealBends(e.source, session, `rb${k}`, misses)
+      ok += c.realBendOk
+      n += c.realBends
+      unscored += c.unscored
+    } catch (err) {
+      failed++
+      console.error(
+        `bend sides (real): ${e.title}: ${String(err).slice(0, 100)}`,
+      )
+    }
+    for (const l of missLines(
+      `${e.title} (real)`,
+      misses,
+      process.argv.includes('--bend-misses'),
+    ))
+      console.log(l)
+  }
+  await session.close()
+  return (
+    `bend sides (real, mermaid@12.3.0, flowcharts, self-loops excluded) ${pct(ok, n)}` +
+    (unscored || failed
+      ? ` [UNSCORED: ${unscored} edges without a real route, ${failed} samples failed to render]`
+      : '')
+  )
 }
 
 const ER_RE = /^\s*erDiagram/m
