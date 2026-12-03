@@ -46,6 +46,7 @@ import {
 import { analyzeEdgeBundles, processBundles } from './edge-bundling.ts'
 import { createPathBudget } from './pathfinder.ts'
 import { planClusterExits, widenClusterGutters } from './cluster-boundary.ts'
+import { fanExitRows, planClusterFans } from './cluster-fans.ts'
 import {
   blockUnrelatedFrames,
   unblock,
@@ -289,7 +290,7 @@ function hintedFaceCells(graph: AsciiGraph, node: AsciiNode): number {
       if (n === node && (f === 'L' || f === 'R')) count[f]++
   }
   const most = Math.max(count.L, count.R)
-  return most > 3 ? most : 0
+  return Math.max(most > 3 ? most : 0, fanExitRows(graph, node))
 }
 
 /**
@@ -622,6 +623,7 @@ function rerouteAroundStyleConflicts(
     hintedLane: edge.hintedLane,
     hintedFaces: edge.hintedFaces,
     gutterBack: edge.gutterBack,
+    clusterFan: edge.clusterFan,
   }
   try {
     for (let i = 0; i < MAX_STYLE_CONFLICT_REROUTES; i++) {
@@ -664,6 +666,7 @@ function rerouteAroundStyleConflicts(
         hintedLane,
         hintedFaces,
         gutterBack,
+        clusterFan,
       } = edge
       determinePath(graph, edge)
       // With the conflict cell blocked, no clear route may remain, and
@@ -696,6 +699,7 @@ function rerouteAroundStyleConflicts(
           hintedLane,
           hintedFaces,
           gutterBack,
+          clusterFan,
         })
         return
       }
@@ -3273,6 +3277,7 @@ export function createMapping(graph: AsciiGraph): void {
   // common flow-side stub — see cluster-boundary.ts. Needs the lane tags
   // above (parallel-lane edges keep lane routing) and the final node
   // placement, and runs before any edge is routed.
+  planClusterFans(graph)
   planClusterExits(graph)
 
   // Analyze edges for bundling (parallel links like A & B --> C)

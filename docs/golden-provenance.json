@@ -445,6 +445,14 @@
       "verdict": "with ELK hints every edge end is on mermaid's face (topology gate 14/14, 16/16, 22/22 in all four directions); the plain-grid and SVG snapshots only pin this renderer's output"
     },
     {
+      "paths": ["__tests__/__snapshots__/ascii-cluster-fan-2886.test.ts.snap"],
+      "class": "b",
+      "source": "this renderer's own output, accepted once when the test was written",
+      "owner": "__tests__/ascii-cluster-fan-2886.test.ts",
+      "mermaid": "12.3.0",
+      "verdict": "the nested over/under routes match mermaid@12.3.0's shape and strict bend sides (Five LR 0.86/0.77 vs real 0.90/0.80, Nine 0.90/0.83 vs 0.93/0.86); the SVG snapshots only pin this renderer's output"
+    },
+    {
       "paths": ["__tests__/__snapshots__/ascii-label-after-slide.test.ts.snap"],
       "class": "b",
       "source": "this renderer's own output, accepted once when the test was written",
