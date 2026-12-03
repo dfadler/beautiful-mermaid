@@ -1,5 +1,15 @@
 # @zombie-mermaid/mcp
 
+## 5.18.1
+
+### Patch Changes
+
+- Updated dependencies [[`d869d77`](https://github.com/dfadler/zombie-mermaid/commit/d869d77765c5e63f52d565f0073b283c9df8609a), [`42a88fa`](https://github.com/dfadler/zombie-mermaid/commit/42a88fa5682dc1d2c867ffe989e1d8e59b80b3fe), [`fab448e`](https://github.com/dfadler/zombie-mermaid/commit/fab448ee5a6a6174cf36f6f375dd7a9d647a1960), [`d869d77`](https://github.com/dfadler/zombie-mermaid/commit/d869d77765c5e63f52d565f0073b283c9df8609a)]:
+  - @zombie-mermaid/ascii-renderer@5.18.1
+  - @zombie-mermaid/svg-renderer@5.18.1
+  - @zombie-mermaid/core@5.18.1
+  - @zombie-mermaid/mermaid-parser@5.18.1
+
 ## 5.18.0
 
 ### Minor Changes
