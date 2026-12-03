@@ -35,7 +35,7 @@ exports[`duplicate self-loops inside a subgraph nest (#2913) > BT 2 labelled loo
 `;
 
 exports[`duplicate self-loops inside a subgraph nest (#2913) > BT 2 labelled loops: snapshots SVG and ASCII (grid and ELK hints) > svg 1`] = `
-"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 343.74 203" width="343.74" height="203" role="img" style="--bg:#FFFFFF;--fg:#27272A;--muted:#71717A;background:var(--bg)">
+"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 332.71 203" width="332.71" height="203" role="img" style="--bg:#FFFFFF;--fg:#27272A;--muted:#71717A;background:var(--bg)">
 <style>
   text { font-family: 'trebuchet ms', 'verdana', 'arial', sans-serif, system-ui, sans-serif; }
   svg {
@@ -61,30 +61,30 @@ exports[`duplicate self-loops inside a subgraph nest (#2913) > BT 2 labelled loo
   }
 </style>
 <defs>
-  <marker id="zm3w98y3-arrowhead" markerWidth="10.5" markerHeight="12.8" refX="9.5" refY="6.4" markerUnits="userSpaceOnUse" orient="auto">
+  <marker id="zm1e6dp8j-arrowhead" markerWidth="10.5" markerHeight="12.8" refX="9.5" refY="6.4" markerUnits="userSpaceOnUse" orient="auto">
     <polygon points="0 0, 10.5 6.4, 0 12.8" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
   </marker>
-  <marker id="zm3w98y3-arrowhead-start" markerWidth="10.5" markerHeight="12.8" refX="9.5" refY="6.4" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+  <marker id="zm1e6dp8j-arrowhead-start" markerWidth="10.5" markerHeight="12.8" refX="9.5" refY="6.4" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
     <polygon points="0 0, 10.5 6.4, 0 12.8" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
   </marker>
 </defs>
 <g class="subgraph" data-id="S" data-label="S">
-  <rect x="40" y="40" width="263.74" height="123" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="171.87" y="54" text-anchor="middle" font-size="12" font-weight="400" fill="var(--_text-sec)" dy="4.2">S</text>
+  <rect x="40" y="40" width="252.71" height="123" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="166.35" y="54" text-anchor="middle" font-size="12" font-weight="400" fill="var(--_text-sec)" dy="4.2">S</text>
 </g>
-<path class="edge" data-from="a" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="x" d="M 127.74 117.4 L 110.14 117.4 Q 107.74 117.4, 107.74 115 L 107.74 115 Q 107.74 112.6, 110.14 112.6 L 127.74 112.6" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zm3w98y3-arrowhead)" />
-<path class="edge" data-from="a" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="y" d="M 127.74 122.2 L 77.3 122.2 Q 70.22 122.2, 70.22 115.13 L 70.22 114.87 Q 70.22 107.8, 77.3 107.8 L 127.74 107.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zm3w98y3-arrowhead)" />
+<path class="edge" data-from="a" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="x" d="M 116.71 117.4 L 99.11 117.4 Q 96.71 117.4, 96.71 115 L 96.71 115 Q 96.71 112.6, 99.11 112.6 L 116.71 112.6" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zm1e6dp8j-arrowhead)" />
+<path class="edge" data-from="a" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="y" d="M 116.71 122.2 L 66.27 122.2 Q 59.2 122.2, 59.2 115.13 L 59.2 114.87 Q 59.2 107.8, 66.27 107.8 L 116.71 107.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zm1e6dp8j-arrowhead)" />
 <g class="edge-label" data-from="a" data-to="a" data-label="x">
-  <rect x="94.22" y="107.85" width="5.51" height="14.3" fill="var(--bg)" />
-  <text x="96.98" y="115" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">x</text>
+  <rect x="83.2" y="107.85" width="5.51" height="14.3" fill="var(--bg)" />
+  <text x="85.95" y="115" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">x</text>
 </g>
 <g class="edge-label" data-from="a" data-to="a" data-label="y">
-  <rect x="56.8" y="107.85" width="5.42" height="14.3" fill="var(--bg)" />
-  <text x="59.51" y="115" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">y</text>
+  <rect x="45.77" y="107.85" width="5.42" height="14.3" fill="var(--bg)" />
+  <text x="48.48" y="115" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">y</text>
 </g>
 <g class="node" data-id="a" data-label="a" data-shape="rectangle">
-  <rect x="127.74" y="91" width="152" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="203.74" y="115" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">a</text>
+  <rect x="116.71" y="91" width="152" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="192.71" y="115" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">a</text>
 </g>
 </svg>"
 `;
@@ -184,7 +184,7 @@ exports[`duplicate self-loops inside a subgraph nest (#2913) > BT 2 loops in nes
 `;
 
 exports[`duplicate self-loops inside a subgraph nest (#2913) > BT 2 loops in nested frames, with an outside edge: snapshots SVG and ASCII (grid and ELK hints) > svg 1`] = `
-"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 391.74 458" width="391.74" height="458" role="img" style="--bg:#FFFFFF;--fg:#27272A;--muted:#71717A;background:var(--bg)">
+"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380.71 458" width="380.71" height="458" role="img" style="--bg:#FFFFFF;--fg:#27272A;--muted:#71717A;background:var(--bg)">
 <style>
   text { font-family: 'trebuchet ms', 'verdana', 'arial', sans-serif, system-ui, sans-serif; }
   svg {
@@ -210,44 +210,44 @@ exports[`duplicate self-loops inside a subgraph nest (#2913) > BT 2 loops in nes
   }
 </style>
 <defs>
-  <marker id="zm1vhljxq-arrowhead" markerWidth="10.5" markerHeight="12.8" refX="9.5" refY="6.4" markerUnits="userSpaceOnUse" orient="auto">
+  <marker id="zmoevjtt-arrowhead" markerWidth="10.5" markerHeight="12.8" refX="9.5" refY="6.4" markerUnits="userSpaceOnUse" orient="auto">
     <polygon points="0 0, 10.5 6.4, 0 12.8" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
   </marker>
-  <marker id="zm1vhljxq-arrowhead-start" markerWidth="10.5" markerHeight="12.8" refX="9.5" refY="6.4" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+  <marker id="zmoevjtt-arrowhead-start" markerWidth="10.5" markerHeight="12.8" refX="9.5" refY="6.4" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
     <polygon points="0 0, 10.5 6.4, 0 12.8" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
   </marker>
 </defs>
 <g class="subgraph" data-id="O" data-label="O">
-  <rect x="40" y="40" width="311.74" height="280" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="195.87" y="54" text-anchor="middle" font-size="12" font-weight="400" fill="var(--_text-sec)" dy="4.2">O</text>
+  <rect x="40" y="40" width="300.71" height="280" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="190.35" y="54" text-anchor="middle" font-size="12" font-weight="400" fill="var(--_text-sec)" dy="4.2">O</text>
 <g class="subgraph" data-id="I" data-label="I">
-  <rect x="64" y="91" width="263.74" height="123" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="195.87" y="105" text-anchor="middle" font-size="12" font-weight="400" fill="var(--_text-sec)" dy="4.2">I</text>
+  <rect x="64" y="91" width="252.71" height="123" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="190.35" y="105" text-anchor="middle" font-size="12" font-weight="400" fill="var(--_text-sec)" dy="4.2">I</text>
 </g>
 </g>
-<path class="edge" data-from="b" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" d="M 227.74 248 L 227.74 190" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zm1vhljxq-arrowhead)" />
-<path class="edge" data-from="c" data-to="b" data-style="solid" data-arrow-start="false" data-arrow-end="true" d="M 227.74 370 L 227.74 296" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zm1vhljxq-arrowhead)" />
-<path class="edge" data-from="a" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="x" d="M 151.74 168.4 L 134.14 168.4 Q 131.74 168.4, 131.74 166 L 131.74 166 Q 131.74 163.6, 134.14 163.6 L 151.74 163.6" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zm1vhljxq-arrowhead)" />
-<path class="edge" data-from="a" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="y" d="M 151.74 173.2 L 101.3 173.2 Q 94.22 173.2, 94.22 166.13 L 94.22 165.87 Q 94.22 158.8, 101.3 158.8 L 151.74 158.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zm1vhljxq-arrowhead)" />
+<path class="edge" data-from="b" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" d="M 216.71 248 L 216.71 190" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zmoevjtt-arrowhead)" />
+<path class="edge" data-from="c" data-to="b" data-style="solid" data-arrow-start="false" data-arrow-end="true" d="M 216.71 370 L 216.71 296" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zmoevjtt-arrowhead)" />
+<path class="edge" data-from="a" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="x" d="M 140.71 168.4 L 123.11 168.4 Q 120.71 168.4, 120.71 166 L 120.71 166 Q 120.71 163.6, 123.11 163.6 L 140.71 163.6" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zmoevjtt-arrowhead)" />
+<path class="edge" data-from="a" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="y" d="M 140.71 173.2 L 90.27 173.2 Q 83.2 173.2, 83.2 166.13 L 83.2 165.87 Q 83.2 158.8, 90.27 158.8 L 140.71 158.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zmoevjtt-arrowhead)" />
 <g class="edge-label" data-from="a" data-to="a" data-label="x">
-  <rect x="118.22" y="158.85" width="5.51" height="14.3" fill="var(--bg)" />
-  <text x="120.98" y="166" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">x</text>
+  <rect x="107.2" y="158.85" width="5.51" height="14.3" fill="var(--bg)" />
+  <text x="109.95" y="166" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">x</text>
 </g>
 <g class="edge-label" data-from="a" data-to="a" data-label="y">
-  <rect x="80.8" y="158.85" width="5.42" height="14.3" fill="var(--bg)" />
-  <text x="83.51" y="166" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">y</text>
+  <rect x="69.77" y="158.85" width="5.42" height="14.3" fill="var(--bg)" />
+  <text x="72.48" y="166" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">y</text>
 </g>
 <g class="node" data-id="a" data-label="a" data-shape="rectangle">
-  <rect x="151.74" y="142" width="152" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="227.74" y="166" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">a</text>
+  <rect x="140.71" y="142" width="152" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="216.71" y="166" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">a</text>
 </g>
 <g class="node" data-id="b" data-label="b" data-shape="rectangle">
-  <rect x="151.74" y="248" width="152" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="227.74" y="272" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">b</text>
+  <rect x="140.71" y="248" width="152" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="216.71" y="272" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">b</text>
 </g>
 <g class="node" data-id="c" data-label="c" data-shape="rectangle">
-  <rect x="151.74" y="370" width="152" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="227.74" y="394" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">c</text>
+  <rect x="140.71" y="370" width="152" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="216.71" y="394" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">c</text>
 </g>
 </svg>"
 `;
@@ -641,7 +641,7 @@ exports[`duplicate self-loops inside a subgraph nest (#2913) > LR 2 labelled loo
 `;
 
 exports[`duplicate self-loops inside a subgraph nest (#2913) > LR 2 labelled loops: snapshots SVG and ASCII (grid and ELK hints) > svg 1`] = `
-"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280.4" width="280" height="280.4" role="img" style="--bg:#FFFFFF;--fg:#27272A;--muted:#71717A;background:var(--bg)">
+"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 287.8" width="280" height="287.8" role="img" style="--bg:#FFFFFF;--fg:#27272A;--muted:#71717A;background:var(--bg)">
 <style>
   text { font-family: 'trebuchet ms', 'verdana', 'arial', sans-serif, system-ui, sans-serif; }
   svg {
@@ -667,30 +667,30 @@ exports[`duplicate self-loops inside a subgraph nest (#2913) > LR 2 labelled loo
   }
 </style>
 <defs>
-  <marker id="zmb2nj94-arrowhead" markerWidth="10.5" markerHeight="12.8" refX="9.5" refY="6.4" markerUnits="userSpaceOnUse" orient="auto">
+  <marker id="zmxoy342-arrowhead" markerWidth="10.5" markerHeight="12.8" refX="9.5" refY="6.4" markerUnits="userSpaceOnUse" orient="auto">
     <polygon points="0 0, 10.5 6.4, 0 12.8" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
   </marker>
-  <marker id="zmb2nj94-arrowhead-start" markerWidth="10.5" markerHeight="12.8" refX="9.5" refY="6.4" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+  <marker id="zmxoy342-arrowhead-start" markerWidth="10.5" markerHeight="12.8" refX="9.5" refY="6.4" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
     <polygon points="0 0, 10.5 6.4, 0 12.8" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
   </marker>
 </defs>
 <g class="subgraph" data-id="S" data-label="S">
-  <rect x="40" y="40" width="200" height="200.4" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="40" y="40" width="200" height="207.8" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
   <text x="140" y="54" text-anchor="middle" font-size="12" font-weight="400" fill="var(--_text-sec)" dy="4.2">S</text>
 </g>
-<path class="edge" data-from="a" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="x" d="M 127.2 168.4 L 127.2 155.47 Q 127.2 148.4, 134.27 148.4 L 145.73 148.4 Q 152.8 148.4, 152.8 155.47 L 152.8 168.4" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zmb2nj94-arrowhead)" />
-<path class="edge" data-from="a" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="y" d="M 101.6 168.4 L 101.6 111.17 Q 101.6 104.1, 108.67 104.1 L 171.33 104.1 Q 178.4 104.1, 178.4 111.17 L 178.4 168.4" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zmb2nj94-arrowhead)" />
+<path class="edge" data-from="a" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="x" d="M 127.2 175.8 L 127.2 162.87 Q 127.2 155.8, 134.27 155.8 L 145.73 155.8 Q 152.8 155.8, 152.8 162.87 L 152.8 175.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zmxoy342-arrowhead)" />
+<path class="edge" data-from="a" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="y" d="M 101.6 175.8 L 101.6 118.57 Q 101.6 111.5, 108.67 111.5 L 171.33 111.5 Q 178.4 111.5, 178.4 118.57 L 178.4 175.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zmxoy342-arrowhead)" />
 <g class="edge-label" data-from="a" data-to="a" data-label="x">
-  <rect x="137.24" y="127.1" width="5.51" height="14.3" fill="var(--bg)" />
-  <text x="140" y="134.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">x</text>
+  <rect x="137.24" y="134.5" width="5.51" height="14.3" fill="var(--bg)" />
+  <text x="140" y="141.65" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">x</text>
 </g>
 <g class="edge-label" data-from="a" data-to="a" data-label="y">
-  <rect x="137.29" y="82.8" width="5.42" height="14.3" fill="var(--bg)" />
-  <text x="140" y="89.95" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">y</text>
+  <rect x="137.29" y="90.2" width="5.42" height="14.3" fill="var(--bg)" />
+  <text x="140" y="97.35" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">y</text>
 </g>
 <g class="node" data-id="a" data-label="a" data-shape="rectangle">
-  <rect x="64" y="168.4" width="152" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="140" y="192.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">a</text>
+  <rect x="64" y="175.8" width="152" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="140" y="199.8" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">a</text>
 </g>
 </svg>"
 `;
@@ -742,7 +742,7 @@ exports[`duplicate self-loops inside a subgraph nest (#2913) > LR 2 loops in nes
 `;
 
 exports[`duplicate self-loops inside a subgraph nest (#2913) > LR 2 loops in nested frames, with an outside edge: snapshots SVG and ASCII (grid and ELK hints) > svg 1`] = `
-"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 716 355.4" width="716" height="355.4" role="img" style="--bg:#FFFFFF;--fg:#27272A;--muted:#71717A;background:var(--bg)">
+"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 716 362.8" width="716" height="362.8" role="img" style="--bg:#FFFFFF;--fg:#27272A;--muted:#71717A;background:var(--bg)">
 <style>
   text { font-family: 'trebuchet ms', 'verdana', 'arial', sans-serif, system-ui, sans-serif; }
   svg {
@@ -768,44 +768,44 @@ exports[`duplicate self-loops inside a subgraph nest (#2913) > LR 2 loops in nes
   }
 </style>
 <defs>
-  <marker id="zm1uxnol5-arrowhead" markerWidth="10.5" markerHeight="12.8" refX="9.5" refY="6.4" markerUnits="userSpaceOnUse" orient="auto">
+  <marker id="zmpa7e6p-arrowhead" markerWidth="10.5" markerHeight="12.8" refX="9.5" refY="6.4" markerUnits="userSpaceOnUse" orient="auto">
     <polygon points="0 0, 10.5 6.4, 0 12.8" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
   </marker>
-  <marker id="zm1uxnol5-arrowhead-start" markerWidth="10.5" markerHeight="12.8" refX="9.5" refY="6.4" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+  <marker id="zmpa7e6p-arrowhead-start" markerWidth="10.5" markerHeight="12.8" refX="9.5" refY="6.4" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
     <polygon points="0 0, 10.5 6.4, 0 12.8" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
   </marker>
 </defs>
 <g class="subgraph" data-id="O" data-label="O">
-  <rect x="242" y="40" width="434" height="275.4" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="242" y="40" width="434" height="282.8" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
   <text x="459" y="54" text-anchor="middle" font-size="12" font-weight="400" fill="var(--_text-sec)" dy="4.2">O</text>
 <g class="subgraph" data-id="I" data-label="I">
-  <rect x="452" y="91" width="200" height="200.4" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="452" y="91" width="200" height="207.8" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
   <text x="552" y="105" text-anchor="middle" font-size="12" font-weight="400" fill="var(--_text-sec)" dy="4.2">I</text>
 </g>
 </g>
-<path class="edge" data-from="b" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" d="M 418 243.4 L 476 243.4" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zm1uxnol5-arrowhead)" />
-<path class="edge" data-from="c" data-to="b" data-style="solid" data-arrow-start="false" data-arrow-end="true" d="M 192 243.4 L 266 243.4" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zm1uxnol5-arrowhead)" />
-<path class="edge" data-from="a" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="x" d="M 539.2 219.4 L 539.2 206.47 Q 539.2 199.4, 546.27 199.4 L 557.73 199.4 Q 564.8 199.4, 564.8 206.47 L 564.8 219.4" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zm1uxnol5-arrowhead)" />
-<path class="edge" data-from="a" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="y" d="M 513.6 219.4 L 513.6 162.17 Q 513.6 155.1, 520.67 155.1 L 583.33 155.1 Q 590.4 155.1, 590.4 162.17 L 590.4 219.4" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zm1uxnol5-arrowhead)" />
+<path class="edge" data-from="b" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" d="M 418 250.8 L 476 250.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zmpa7e6p-arrowhead)" />
+<path class="edge" data-from="c" data-to="b" data-style="solid" data-arrow-start="false" data-arrow-end="true" d="M 192 250.8 L 266 250.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zmpa7e6p-arrowhead)" />
+<path class="edge" data-from="a" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="x" d="M 539.2 226.8 L 539.2 213.87 Q 539.2 206.8, 546.27 206.8 L 557.73 206.8 Q 564.8 206.8, 564.8 213.87 L 564.8 226.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zmpa7e6p-arrowhead)" />
+<path class="edge" data-from="a" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="y" d="M 513.6 226.8 L 513.6 169.57 Q 513.6 162.5, 520.67 162.5 L 583.33 162.5 Q 590.4 162.5, 590.4 169.57 L 590.4 226.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zmpa7e6p-arrowhead)" />
 <g class="edge-label" data-from="a" data-to="a" data-label="x">
-  <rect x="549.24" y="178.1" width="5.51" height="14.3" fill="var(--bg)" />
-  <text x="552" y="185.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">x</text>
+  <rect x="549.24" y="185.5" width="5.51" height="14.3" fill="var(--bg)" />
+  <text x="552" y="192.65" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">x</text>
 </g>
 <g class="edge-label" data-from="a" data-to="a" data-label="y">
-  <rect x="549.29" y="133.8" width="5.42" height="14.3" fill="var(--bg)" />
-  <text x="552" y="140.95" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">y</text>
+  <rect x="549.29" y="141.2" width="5.42" height="14.3" fill="var(--bg)" />
+  <text x="552" y="148.35" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">y</text>
 </g>
 <g class="node" data-id="a" data-label="a" data-shape="rectangle">
-  <rect x="476" y="219.4" width="152" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="552" y="243.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">a</text>
+  <rect x="476" y="226.8" width="152" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="552" y="250.8" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">a</text>
 </g>
 <g class="node" data-id="b" data-label="b" data-shape="rectangle">
-  <rect x="266" y="219.4" width="152" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="342" y="243.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">b</text>
+  <rect x="266" y="226.8" width="152" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="342" y="250.8" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">b</text>
 </g>
 <g class="node" data-id="c" data-label="c" data-shape="rectangle">
-  <rect x="40" y="219.4" width="152" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="116" y="243.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">c</text>
+  <rect x="40" y="226.8" width="152" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="116" y="250.8" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">c</text>
 </g>
 </svg>"
 `;
@@ -1177,7 +1177,7 @@ exports[`duplicate self-loops inside a subgraph nest (#2913) > RL 2 labelled loo
 `;
 
 exports[`duplicate self-loops inside a subgraph nest (#2913) > RL 2 labelled loops: snapshots SVG and ASCII (grid and ELK hints) > svg 1`] = `
-"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280.4" width="280" height="280.4" role="img" style="--bg:#FFFFFF;--fg:#27272A;--muted:#71717A;background:var(--bg)">
+"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 287.8" width="280" height="287.8" role="img" style="--bg:#FFFFFF;--fg:#27272A;--muted:#71717A;background:var(--bg)">
 <style>
   text { font-family: 'trebuchet ms', 'verdana', 'arial', sans-serif, system-ui, sans-serif; }
   svg {
@@ -1203,30 +1203,30 @@ exports[`duplicate self-loops inside a subgraph nest (#2913) > RL 2 labelled loo
   }
 </style>
 <defs>
-  <marker id="zm14rkouo-arrowhead" markerWidth="10.5" markerHeight="12.8" refX="9.5" refY="6.4" markerUnits="userSpaceOnUse" orient="auto">
+  <marker id="zm1jvs09u-arrowhead" markerWidth="10.5" markerHeight="12.8" refX="9.5" refY="6.4" markerUnits="userSpaceOnUse" orient="auto">
     <polygon points="0 0, 10.5 6.4, 0 12.8" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
   </marker>
-  <marker id="zm14rkouo-arrowhead-start" markerWidth="10.5" markerHeight="12.8" refX="9.5" refY="6.4" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+  <marker id="zm1jvs09u-arrowhead-start" markerWidth="10.5" markerHeight="12.8" refX="9.5" refY="6.4" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
     <polygon points="0 0, 10.5 6.4, 0 12.8" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
   </marker>
 </defs>
 <g class="subgraph" data-id="S" data-label="S">
-  <rect x="40" y="40" width="200" height="200.4" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="40" y="40" width="200" height="207.8" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
   <text x="140" y="54" text-anchor="middle" font-size="12" font-weight="400" fill="var(--_text-sec)" dy="4.2">S</text>
 </g>
-<path class="edge" data-from="a" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="x" d="M 152.8 168.4 L 152.8 155.47 Q 152.8 148.4, 145.73 148.4 L 134.27 148.4 Q 127.2 148.4, 127.2 155.47 L 127.2 168.4" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zm14rkouo-arrowhead)" />
-<path class="edge" data-from="a" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="y" d="M 178.4 168.4 L 178.4 111.17 Q 178.4 104.1, 171.33 104.1 L 108.67 104.1 Q 101.6 104.1, 101.6 111.17 L 101.6 168.4" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zm14rkouo-arrowhead)" />
+<path class="edge" data-from="a" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="x" d="M 152.8 175.8 L 152.8 162.87 Q 152.8 155.8, 145.73 155.8 L 134.27 155.8 Q 127.2 155.8, 127.2 162.87 L 127.2 175.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zm1jvs09u-arrowhead)" />
+<path class="edge" data-from="a" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="y" d="M 178.4 175.8 L 178.4 118.57 Q 178.4 111.5, 171.33 111.5 L 108.67 111.5 Q 101.6 111.5, 101.6 118.57 L 101.6 175.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zm1jvs09u-arrowhead)" />
 <g class="edge-label" data-from="a" data-to="a" data-label="x">
-  <rect x="137.24" y="127.1" width="5.51" height="14.3" fill="var(--bg)" />
-  <text x="140" y="134.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">x</text>
+  <rect x="137.24" y="134.5" width="5.51" height="14.3" fill="var(--bg)" />
+  <text x="140" y="141.65" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">x</text>
 </g>
 <g class="edge-label" data-from="a" data-to="a" data-label="y">
-  <rect x="137.29" y="82.8" width="5.42" height="14.3" fill="var(--bg)" />
-  <text x="140" y="89.95" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">y</text>
+  <rect x="137.29" y="90.2" width="5.42" height="14.3" fill="var(--bg)" />
+  <text x="140" y="97.35" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">y</text>
 </g>
 <g class="node" data-id="a" data-label="a" data-shape="rectangle">
-  <rect x="64" y="168.4" width="152" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="140" y="192.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">a</text>
+  <rect x="64" y="175.8" width="152" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="140" y="199.8" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">a</text>
 </g>
 </svg>"
 `;
@@ -1278,7 +1278,7 @@ exports[`duplicate self-loops inside a subgraph nest (#2913) > RL 2 loops in nes
 `;
 
 exports[`duplicate self-loops inside a subgraph nest (#2913) > RL 2 loops in nested frames, with an outside edge: snapshots SVG and ASCII (grid and ELK hints) > svg 1`] = `
-"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 716 355.4" width="716" height="355.4" role="img" style="--bg:#FFFFFF;--fg:#27272A;--muted:#71717A;background:var(--bg)">
+"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 716 362.8" width="716" height="362.8" role="img" style="--bg:#FFFFFF;--fg:#27272A;--muted:#71717A;background:var(--bg)">
 <style>
   text { font-family: 'trebuchet ms', 'verdana', 'arial', sans-serif, system-ui, sans-serif; }
   svg {
@@ -1304,44 +1304,44 @@ exports[`duplicate self-loops inside a subgraph nest (#2913) > RL 2 loops in nes
   }
 </style>
 <defs>
-  <marker id="zm19vg4dj-arrowhead" markerWidth="10.5" markerHeight="12.8" refX="9.5" refY="6.4" markerUnits="userSpaceOnUse" orient="auto">
+  <marker id="zmm6clcv-arrowhead" markerWidth="10.5" markerHeight="12.8" refX="9.5" refY="6.4" markerUnits="userSpaceOnUse" orient="auto">
     <polygon points="0 0, 10.5 6.4, 0 12.8" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
   </marker>
-  <marker id="zm19vg4dj-arrowhead-start" markerWidth="10.5" markerHeight="12.8" refX="9.5" refY="6.4" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+  <marker id="zmm6clcv-arrowhead-start" markerWidth="10.5" markerHeight="12.8" refX="9.5" refY="6.4" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
     <polygon points="0 0, 10.5 6.4, 0 12.8" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
   </marker>
 </defs>
 <g class="subgraph" data-id="O" data-label="O">
-  <rect x="40" y="40" width="434" height="275.4" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="40" y="40" width="434" height="282.8" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
   <text x="257" y="54" text-anchor="middle" font-size="12" font-weight="400" fill="var(--_text-sec)" dy="4.2">O</text>
 <g class="subgraph" data-id="I" data-label="I">
-  <rect x="64" y="91" width="200" height="200.4" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="64" y="91" width="200" height="207.8" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
   <text x="164" y="105" text-anchor="middle" font-size="12" font-weight="400" fill="var(--_text-sec)" dy="4.2">I</text>
 </g>
 </g>
-<path class="edge" data-from="b" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" d="M 298 243.4 L 240 243.4" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zm19vg4dj-arrowhead)" />
-<path class="edge" data-from="c" data-to="b" data-style="solid" data-arrow-start="false" data-arrow-end="true" d="M 524 243.4 L 450 243.4" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zm19vg4dj-arrowhead)" />
-<path class="edge" data-from="a" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="x" d="M 176.8 219.4 L 176.8 206.47 Q 176.8 199.4, 169.73 199.4 L 158.27 199.4 Q 151.2 199.4, 151.2 206.47 L 151.2 219.4" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zm19vg4dj-arrowhead)" />
-<path class="edge" data-from="a" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="y" d="M 202.4 219.4 L 202.4 162.17 Q 202.4 155.1, 195.33 155.1 L 132.67 155.1 Q 125.6 155.1, 125.6 162.17 L 125.6 219.4" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zm19vg4dj-arrowhead)" />
+<path class="edge" data-from="b" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" d="M 298 250.8 L 240 250.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zmm6clcv-arrowhead)" />
+<path class="edge" data-from="c" data-to="b" data-style="solid" data-arrow-start="false" data-arrow-end="true" d="M 524 250.8 L 450 250.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zmm6clcv-arrowhead)" />
+<path class="edge" data-from="a" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="x" d="M 176.8 226.8 L 176.8 213.87 Q 176.8 206.8, 169.73 206.8 L 158.27 206.8 Q 151.2 206.8, 151.2 213.87 L 151.2 226.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zmm6clcv-arrowhead)" />
+<path class="edge" data-from="a" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="y" d="M 202.4 226.8 L 202.4 169.57 Q 202.4 162.5, 195.33 162.5 L 132.67 162.5 Q 125.6 162.5, 125.6 169.57 L 125.6 226.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zmm6clcv-arrowhead)" />
 <g class="edge-label" data-from="a" data-to="a" data-label="x">
-  <rect x="161.24" y="178.1" width="5.51" height="14.3" fill="var(--bg)" />
-  <text x="164" y="185.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">x</text>
+  <rect x="161.24" y="185.5" width="5.51" height="14.3" fill="var(--bg)" />
+  <text x="164" y="192.65" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">x</text>
 </g>
 <g class="edge-label" data-from="a" data-to="a" data-label="y">
-  <rect x="161.29" y="133.8" width="5.42" height="14.3" fill="var(--bg)" />
-  <text x="164" y="140.95" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">y</text>
+  <rect x="161.29" y="141.2" width="5.42" height="14.3" fill="var(--bg)" />
+  <text x="164" y="148.35" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">y</text>
 </g>
 <g class="node" data-id="a" data-label="a" data-shape="rectangle">
-  <rect x="88" y="219.4" width="152" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="164" y="243.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">a</text>
+  <rect x="88" y="226.8" width="152" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="164" y="250.8" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">a</text>
 </g>
 <g class="node" data-id="b" data-label="b" data-shape="rectangle">
-  <rect x="298" y="219.4" width="152" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="374" y="243.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">b</text>
+  <rect x="298" y="226.8" width="152" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="374" y="250.8" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">b</text>
 </g>
 <g class="node" data-id="c" data-label="c" data-shape="rectangle">
-  <rect x="524" y="219.4" width="152" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="600" y="243.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">c</text>
+  <rect x="524" y="226.8" width="152" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="600" y="250.8" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">c</text>
 </g>
 </svg>"
 `;
@@ -1713,7 +1713,7 @@ exports[`duplicate self-loops inside a subgraph nest (#2913) > TD 2 labelled loo
 `;
 
 exports[`duplicate self-loops inside a subgraph nest (#2913) > TD 2 labelled loops: snapshots SVG and ASCII (grid and ELK hints) > svg 1`] = `
-"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 343.74 203" width="343.74" height="203" role="img" style="--bg:#FFFFFF;--fg:#27272A;--muted:#71717A;background:var(--bg)">
+"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 332.71 203" width="332.71" height="203" role="img" style="--bg:#FFFFFF;--fg:#27272A;--muted:#71717A;background:var(--bg)">
 <style>
   text { font-family: 'trebuchet ms', 'verdana', 'arial', sans-serif, system-ui, sans-serif; }
   svg {
@@ -1739,30 +1739,30 @@ exports[`duplicate self-loops inside a subgraph nest (#2913) > TD 2 labelled loo
   }
 </style>
 <defs>
-  <marker id="zmrlafd5-arrowhead" markerWidth="10.5" markerHeight="12.8" refX="9.5" refY="6.4" markerUnits="userSpaceOnUse" orient="auto">
+  <marker id="zm1rjcoi1-arrowhead" markerWidth="10.5" markerHeight="12.8" refX="9.5" refY="6.4" markerUnits="userSpaceOnUse" orient="auto">
     <polygon points="0 0, 10.5 6.4, 0 12.8" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
   </marker>
-  <marker id="zmrlafd5-arrowhead-start" markerWidth="10.5" markerHeight="12.8" refX="9.5" refY="6.4" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+  <marker id="zm1rjcoi1-arrowhead-start" markerWidth="10.5" markerHeight="12.8" refX="9.5" refY="6.4" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
     <polygon points="0 0, 10.5 6.4, 0 12.8" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
   </marker>
 </defs>
 <g class="subgraph" data-id="S" data-label="S">
-  <rect x="40" y="40" width="263.74" height="123" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="171.87" y="54" text-anchor="middle" font-size="12" font-weight="400" fill="var(--_text-sec)" dy="4.2">S</text>
+  <rect x="40" y="40" width="252.71" height="123" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="166.35" y="54" text-anchor="middle" font-size="12" font-weight="400" fill="var(--_text-sec)" dy="4.2">S</text>
 </g>
-<path class="edge" data-from="a" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="x" d="M 127.74 112.6 L 110.14 112.6 Q 107.74 112.6, 107.74 115 L 107.74 115 Q 107.74 117.4, 110.14 117.4 L 127.74 117.4" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zmrlafd5-arrowhead)" />
-<path class="edge" data-from="a" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="y" d="M 127.74 107.8 L 77.3 107.8 Q 70.22 107.8, 70.22 114.87 L 70.22 115.13 Q 70.22 122.2, 77.3 122.2 L 127.74 122.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zmrlafd5-arrowhead)" />
+<path class="edge" data-from="a" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="x" d="M 116.71 112.6 L 99.11 112.6 Q 96.71 112.6, 96.71 115 L 96.71 115 Q 96.71 117.4, 99.11 117.4 L 116.71 117.4" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zm1rjcoi1-arrowhead)" />
+<path class="edge" data-from="a" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="y" d="M 116.71 107.8 L 66.27 107.8 Q 59.2 107.8, 59.2 114.87 L 59.2 115.13 Q 59.2 122.2, 66.27 122.2 L 116.71 122.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zm1rjcoi1-arrowhead)" />
 <g class="edge-label" data-from="a" data-to="a" data-label="x">
-  <rect x="94.22" y="107.85" width="5.51" height="14.3" fill="var(--bg)" />
-  <text x="96.98" y="115" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">x</text>
+  <rect x="83.2" y="107.85" width="5.51" height="14.3" fill="var(--bg)" />
+  <text x="85.95" y="115" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">x</text>
 </g>
 <g class="edge-label" data-from="a" data-to="a" data-label="y">
-  <rect x="56.8" y="107.85" width="5.42" height="14.3" fill="var(--bg)" />
-  <text x="59.51" y="115" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">y</text>
+  <rect x="45.77" y="107.85" width="5.42" height="14.3" fill="var(--bg)" />
+  <text x="48.48" y="115" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">y</text>
 </g>
 <g class="node" data-id="a" data-label="a" data-shape="rectangle">
-  <rect x="127.74" y="91" width="152" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="203.74" y="115" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">a</text>
+  <rect x="116.71" y="91" width="152" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="192.71" y="115" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">a</text>
 </g>
 </svg>"
 `;
@@ -1854,7 +1854,7 @@ exports[`duplicate self-loops inside a subgraph nest (#2913) > TD 2 loops in nes
 `;
 
 exports[`duplicate self-loops inside a subgraph nest (#2913) > TD 2 loops in nested frames, with an outside edge: snapshots SVG and ASCII (grid and ELK hints) > svg 1`] = `
-"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 391.74 458" width="391.74" height="458" role="img" style="--bg:#FFFFFF;--fg:#27272A;--muted:#71717A;background:var(--bg)">
+"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380.71 458" width="380.71" height="458" role="img" style="--bg:#FFFFFF;--fg:#27272A;--muted:#71717A;background:var(--bg)">
 <style>
   text { font-family: 'trebuchet ms', 'verdana', 'arial', sans-serif, system-ui, sans-serif; }
   svg {
@@ -1880,44 +1880,44 @@ exports[`duplicate self-loops inside a subgraph nest (#2913) > TD 2 loops in nes
   }
 </style>
 <defs>
-  <marker id="zmmc295b-arrowhead" markerWidth="10.5" markerHeight="12.8" refX="9.5" refY="6.4" markerUnits="userSpaceOnUse" orient="auto">
+  <marker id="zmblm7lu-arrowhead" markerWidth="10.5" markerHeight="12.8" refX="9.5" refY="6.4" markerUnits="userSpaceOnUse" orient="auto">
     <polygon points="0 0, 10.5 6.4, 0 12.8" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
   </marker>
-  <marker id="zmmc295b-arrowhead-start" markerWidth="10.5" markerHeight="12.8" refX="9.5" refY="6.4" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+  <marker id="zmblm7lu-arrowhead-start" markerWidth="10.5" markerHeight="12.8" refX="9.5" refY="6.4" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
     <polygon points="0 0, 10.5 6.4, 0 12.8" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
   </marker>
 </defs>
 <g class="subgraph" data-id="O" data-label="O">
-  <rect x="40" y="138" width="311.74" height="280" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="195.87" y="152" text-anchor="middle" font-size="12" font-weight="400" fill="var(--_text-sec)" dy="4.2">O</text>
+  <rect x="40" y="138" width="300.71" height="280" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="190.35" y="152" text-anchor="middle" font-size="12" font-weight="400" fill="var(--_text-sec)" dy="4.2">O</text>
 <g class="subgraph" data-id="I" data-label="I">
-  <rect x="64" y="271" width="263.74" height="123" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="195.87" y="285" text-anchor="middle" font-size="12" font-weight="400" fill="var(--_text-sec)" dy="4.2">I</text>
+  <rect x="64" y="271" width="252.71" height="123" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="190.35" y="285" text-anchor="middle" font-size="12" font-weight="400" fill="var(--_text-sec)" dy="4.2">I</text>
 </g>
 </g>
-<path class="edge" data-from="b" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" d="M 227.74 237 L 227.74 322" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zmmc295b-arrowhead)" />
-<path class="edge" data-from="c" data-to="b" data-style="solid" data-arrow-start="false" data-arrow-end="true" d="M 227.74 88 L 227.74 189" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zmmc295b-arrowhead)" />
-<path class="edge" data-from="a" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="x" d="M 151.74 343.6 L 134.14 343.6 Q 131.74 343.6, 131.74 346 L 131.74 346 Q 131.74 348.4, 134.14 348.4 L 151.74 348.4" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zmmc295b-arrowhead)" />
-<path class="edge" data-from="a" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="y" d="M 151.74 338.8 L 101.3 338.8 Q 94.22 338.8, 94.22 345.87 L 94.22 346.13 Q 94.22 353.2, 101.3 353.2 L 151.74 353.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zmmc295b-arrowhead)" />
+<path class="edge" data-from="b" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" d="M 216.71 237 L 216.71 322" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zmblm7lu-arrowhead)" />
+<path class="edge" data-from="c" data-to="b" data-style="solid" data-arrow-start="false" data-arrow-end="true" d="M 216.71 88 L 216.71 189" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zmblm7lu-arrowhead)" />
+<path class="edge" data-from="a" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="x" d="M 140.71 343.6 L 123.11 343.6 Q 120.71 343.6, 120.71 346 L 120.71 346 Q 120.71 348.4, 123.11 348.4 L 140.71 348.4" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zmblm7lu-arrowhead)" />
+<path class="edge" data-from="a" data-to="a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="y" d="M 140.71 338.8 L 90.27 338.8 Q 83.2 338.8, 83.2 345.87 L 83.2 346.13 Q 83.2 353.2, 90.27 353.2 L 140.71 353.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#zmblm7lu-arrowhead)" />
 <g class="edge-label" data-from="a" data-to="a" data-label="x">
-  <rect x="118.22" y="338.85" width="5.51" height="14.3" fill="var(--bg)" />
-  <text x="120.98" y="346" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">x</text>
+  <rect x="107.2" y="338.85" width="5.51" height="14.3" fill="var(--bg)" />
+  <text x="109.95" y="346" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">x</text>
 </g>
 <g class="edge-label" data-from="a" data-to="a" data-label="y">
-  <rect x="80.8" y="338.85" width="5.42" height="14.3" fill="var(--bg)" />
-  <text x="83.51" y="346" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">y</text>
+  <rect x="69.77" y="338.85" width="5.42" height="14.3" fill="var(--bg)" />
+  <text x="72.48" y="346" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">y</text>
 </g>
 <g class="node" data-id="a" data-label="a" data-shape="rectangle">
-  <rect x="151.74" y="322" width="152" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="227.74" y="346" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">a</text>
+  <rect x="140.71" y="322" width="152" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="216.71" y="346" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">a</text>
 </g>
 <g class="node" data-id="b" data-label="b" data-shape="rectangle">
-  <rect x="151.74" y="189" width="152" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="227.74" y="213" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">b</text>
+  <rect x="140.71" y="189" width="152" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="216.71" y="213" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">b</text>
 </g>
 <g class="node" data-id="c" data-label="c" data-shape="rectangle">
-  <rect x="151.74" y="40" width="152" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="227.74" y="64" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">c</text>
+  <rect x="140.71" y="40" width="152" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="216.71" y="64" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">c</text>
 </g>
 </svg>"
 `;
