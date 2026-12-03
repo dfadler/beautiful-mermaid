@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { parseMermaid } from '@zombie-mermaid/mermaid-parser'
 import {
   describeSample,
@@ -18,6 +18,8 @@ import {
   missLines,
   readErText,
   readGrid,
+  realBendLine,
+  measureRealBends,
   compareRealBends,
   runsOf,
   sameRun,
@@ -485,5 +487,70 @@ describe('compareRealBends (#3234)', () => {
       true,
     )
     expect(c.realBends).toBe(0)
+  })
+})
+
+describe('realBendLine and measureRealBends (#3234)', () => {
+  const session = { close: async () => {} } as never
+  const flow = 'flowchart LR\n  A --> B\n  A --> C\n  A --> D'
+  // A Z bending at 0.9 of the gap, whatever the sample.
+  const oracle = (async () => ({
+    dir: 'LR',
+    nodes: [],
+    edges: ['B', 'C', 'D'].map((to) => ({
+      id: to,
+      from: 'A',
+      to,
+      pts: [
+        [0, 0],
+        [90, 0],
+        [90, 50],
+        [100, 50],
+      ] as [number, number][],
+    })),
+  })) as never
+
+  it('says SKIPPED, with the reason, when the real session cannot start', async () => {
+    const line = await realBendLine(
+      [{ title: 't', source: flow }],
+      async () => {
+        throw new Error('no chromium')
+      },
+    )
+    expect(line).toMatch(/^bend sides \(real\) SKIPPED: .*no chromium/)
+  })
+
+  it('scores flowcharts against the real route and leaves other diagrams out', async () => {
+    const c = await measureRealBends(flow, session, 'x', [], oracle)
+    expect(c.unscored).toBe(0)
+    expect(c.realBends).toBeGreaterThan(0)
+    const line = await realBendLine(
+      [
+        { title: 'f', source: flow },
+        { title: 's', source: 'stateDiagram-v2\n  [*] --> A' },
+      ],
+      async () => session,
+      oracle,
+    )
+    expect(line).toContain('mermaid@12.3.0')
+    expect(line).toMatch(/ \d\/\d \(\d+\.\d%\)$/)
+    expect(line).not.toContain('UNSCORED')
+  })
+
+  it('shows samples that fail to render and edges without a real route', async () => {
+    const failing = (async () => {
+      throw new Error('boom')
+    }) as never
+    const quiet = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const line = await realBendLine(
+      [{ title: 'f', source: flow }],
+      async () => session,
+      failing,
+    )
+    quiet.mockRestore()
+    expect(line).toContain('1 samples failed to render')
+    const empty = (async () => ({ dir: 'LR', nodes: [], edges: [] })) as never
+    const c = await measureRealBends(flow, session, 'x', [], empty)
+    expect(c).toMatchObject({ realBends: 0, unscored: 3 })
   })
 })

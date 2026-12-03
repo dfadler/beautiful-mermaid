@@ -511,10 +511,12 @@ export async function measureRealBends(
   session: RealMermaidSession,
   id: string,
   misses: string[] = [],
+  /** Test seam: where the real routes come from. */
+  oracle: typeof oracleLayout = oracleLayout,
 ): Promise<Counts & { unscored: number }> {
   const { edges, direction } = readGrid(source)
   const hints = asciiLayoutProvider.graph!(parseMermaid(source))!
-  const real = await oracleLayout(session, source, id)
+  const real = await oracle(session, source, id)
   const routes = real.edges.map((e) => e.pts.map(([x, y]) => ({ x, y })))
   const c = compareRealBends(
     edges,
@@ -539,10 +541,13 @@ export const pct = (a: number, b: number): string =>
  */
 export async function realBendLine(
   list: { title: string; source: string }[],
+  /** Test seams: how the real session starts and where its routes come from. */
+  start: () => Promise<RealMermaidSession> = startRealMermaid,
+  oracle: typeof oracleLayout = oracleLayout,
 ): Promise<string> {
   let session: RealMermaidSession
   try {
-    session = await startRealMermaid()
+    session = await start()
   } catch (err) {
     return `bend sides (real) SKIPPED: headless Chromium unavailable (${String(err).split('\n')[0]}); run \`pnpm exec playwright install chromium\``
   }
@@ -553,7 +558,13 @@ export async function realBendLine(
   for (const [k, e] of list.filter((e) => isFlowchart(e.source)).entries()) {
     const misses: string[] = []
     try {
-      const c = await measureRealBends(e.source, session, `rb${k}`, misses)
+      const c = await measureRealBends(
+        e.source,
+        session,
+        `rb${k}`,
+        misses,
+        oracle,
+      )
       ok += c.realBendOk
       n += c.realBends
       unscored += c.unscored
