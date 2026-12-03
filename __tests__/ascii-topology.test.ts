@@ -18,6 +18,9 @@ import {
   missLines,
   readErText,
   readGrid,
+  compareRealBends,
+  runsOf,
+  sameRun,
 } from '../scripts/lib/ascii-topology.ts'
 import type { AsciiLayoutHints } from '@zombie-mermaid/ascii-renderer'
 import type { Spot } from '../scripts/lib/ascii-topology.ts'
@@ -409,5 +412,78 @@ describe('ER measure', () => {
     expect(
       measureEr(src.replace('erDiagram', 'erDiagram\n  direction LR')),
     ).toEqual(emptyCounts())
+  })
+})
+
+describe('compareRealBends (#3234)', () => {
+  const P = (...xy: [number, number][]) => xy.map(([x, y]) => ({ x, y }))
+  const hint = (from: string, to: string, index = 0) => ({
+    index,
+    from,
+    to,
+    start: { face: 'R' as const, order: 0 },
+    end: { face: 'L' as const, order: 0 },
+  })
+  const grid = (from: string, to: string, pts: ReturnType<typeof P>) => ({
+    from,
+    to,
+    start: [],
+    end: [],
+    arrows: 1,
+    runs: runsOf(pts, true),
+  })
+  const hints = (...e: ReturnType<typeof hint>[]): AsciiLayoutHints => ({
+    nodes: new Map(),
+    edges: e,
+  })
+  // Issue's route: rise 59 at 0.1, drop 85 at 0.9 (U shape, LR).
+  const U = P([0, 84], [20, 84], [20, 25], [200, 25], [200, 110], [220, 110])
+  const Z = (at: number) => P([0, 0], [at, 0], [at, 50], [100, 50])
+
+  it('reads the drop of a U, not the rise, from both sides', () => {
+    const rise = P(
+      [0, 84],
+      [20, 84],
+      [20, 25],
+      [200, 25],
+      [200, 110],
+      [220, 110],
+    )
+    const dropLonger = runsOf(U, true)!
+    expect(dropLonger.map((r) => r.len)).toEqual([59, 85])
+    // A drawing whose longest run is the rise still answers for the drop.
+    const drawn = runsOf(
+      P([0, 0], [20, 0], [20, 90], [200, 90], [200, 100], [220, 100]),
+      true,
+    )!
+    expect(sameRun(dropLonger, drawn).at).toBeCloseTo(0.91, 1)
+    expect(rise).toBeTruthy()
+  })
+
+  it('scores sides against the real route, middle needs the middle', () => {
+    const c = compareRealBends(
+      [grid('A', 'B', Z(80)), grid('C', 'D', Z(20)), grid('E', 'F', Z(50))],
+      hints(hint('A', 'B', 0), hint('C', 'D', 1), hint('E', 'F', 2)),
+      [Z(90), Z(90), Z(50)],
+      true,
+    )
+    expect(c).toMatchObject({ realBends: 3, realBendOk: 2 })
+    const mid = compareRealBends(
+      [grid('A', 'B', Z(80))],
+      hints(hint('A', 'B')),
+      [Z(50)],
+      true,
+    )
+    expect(mid).toMatchObject({ realBends: 1, realBendOk: 0 })
+  })
+
+  it('skips self-loops and edges real has no route for', () => {
+    const c = compareRealBends(
+      [grid('A', 'A', Z(80)), grid('B', 'C', Z(80))],
+      hints(hint('A', 'A', 0), hint('B', 'C', 1)),
+      [Z(80)],
+      true,
+    )
+    expect(c.realBends).toBe(0)
   })
 })
