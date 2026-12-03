@@ -499,7 +499,10 @@ function renderMermaidSVGRaw(
   if (g.nodes instanceof Map && Array.isArray(g.edges)) {
     checkGraphSize(g.nodes.size, g.edges.length, options.limits)
   }
-  let layoutOptions = options
+  let layoutOptions: typeof options & {
+    layoutEdgeLabelFontSize?: number
+    mermaidLabelBoxes?: boolean
+  } = options
   // mermaid@12.3.0 draws flowchart node labels at 16px (state keeps 13px) (#2931).
   if (
     diagramType === 'flowchart' &&
@@ -508,6 +511,15 @@ function renderMermaidSVGRaw(
   ) {
     fontSizes = resolveFontSizes({ ...options.fontSizes, nodeLabel: 16 })
     layoutOptions = { ...options, fontSizes }
+    // Mermaid boxes a flowchart edge label at 16px for ELK, whatever size is
+    // drawn; with subgraphs that sets how far apart the layers sit (#3235).
+    if ((diagram as MermaidGraph).subgraphs.length > 0) {
+      layoutOptions = {
+        ...layoutOptions,
+        layoutEdgeLabelFontSize: 16,
+        mermaidLabelBoxes: true,
+      }
+    }
   }
   const positioned = registered.layoutForSvg(diagram, layoutOptions)
   // Opt-in: the diagram's own `themeVariables` fill colours the caller left
