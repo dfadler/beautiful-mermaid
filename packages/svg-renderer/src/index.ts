@@ -511,7 +511,7 @@ function renderMermaidSVGRaw(
   ) {
     fontSizes = resolveFontSizes({ ...options.fontSizes, nodeLabel: 16 })
     layoutOptions = { ...options, fontSizes }
-    // mermaid boxes a flowchart edge label at 16px for ELK, whatever size is
+    // Mermaid boxes a flowchart edge label at 16px for ELK, whatever size is
     // drawn; with subgraphs that sets how far apart the layers sit (#3235).
     if ((diagram as MermaidGraph).subgraphs.length > 0) {
       layoutOptions = {
