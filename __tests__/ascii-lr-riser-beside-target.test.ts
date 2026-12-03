@@ -39,11 +39,23 @@ describe('G->A in Git Branching Workflow (LR/RL)', () => {
     expect(rows[rows.length - 1]).toMatch(/[└┘]/)
   })
 
-  it.each(['LR', 'RL'])('%s: only E->B and G->F keep a bend side', (d) => {
+  it.each(['LR', 'RL'])('%s: only G->F keeps a bend side', (d) => {
     const c = measureSample(sample('Git Branching Workflow', d))
-    // E->B (ends share one slot, so both legs are as long) and G->F (a lane
-    // of the F<->G pair) are not placed yet; G->A was a third miss.
-    expect(c.bends - c.bendOk).toBe(2)
+    // G->F (a lane of the F<->G pair, #3231) is not placed yet.
+    expect(c.bends - c.bendOk).toBe(1)
+  })
+
+  it('LR: E->B leaves the decision lower than B takes it, riser the longer leg (#3230)', () => {
+    const rows = draw(sample('Git Branching Workflow', 'LR'))
+    // Real mermaid@12.3.0: jog 44px (y 157 to 201), riser 49px (201 to 152).
+    // The jog leaves the lower slant one row below the arrival's row.
+    const at = rows.findIndex((l) => /┌─+╲/.test(l))
+    expect(at).toBeGreaterThan(0)
+    const run = rows.findIndex((l) => /approved/.test(l))
+    const left = rows[at]!.indexOf('┌')
+    const rise = rows.findIndex((l) => /◄──┐/.test(l))
+    expect(run - at).toBeLessThan(run - rise)
+    expect(rows[at]![left]).toBe('┌')
   })
 })
 
