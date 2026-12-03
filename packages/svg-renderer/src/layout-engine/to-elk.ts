@@ -311,17 +311,24 @@ function containerLayoutOptions(spec: {
  * edge-label font size, inline and centered on the edge.
  */
 function edgeLabelStyle(
-  opts: { fontSizes: FontSizes; layoutEdgeLabelFontSize?: number },
+  opts: {
+    fontSizes: FontSizes
+    layoutEdgeLabelFontSize?: number
+    mermaidLabelBoxes?: boolean
+  },
   graph: MermaidGraph,
 ): ElkEdgeLabelStyle {
   return {
     // `layoutEdgeLabelFontSize` sizes the label boxes ELK reserves without
     // changing the text that is drawn: mermaid@12.3.0 boxes them at 16px.
     fontSize: opts.layoutEdgeLabelFontSize ?? opts.fontSizes.edgeLabel,
-    // mermaid@12.3.0 gives a state edge label a 24px line (#3005).
-    ...(usesMermaidElkPipeline(graph) && isStateGraph(graph)
+    // mermaid@12.3.0 gives a state edge label a 24px line (#3005), and boxes
+    // a flowchart label at its text width by 24px (measured from its SVG).
+    ...(usesMermaidElkPipeline(graph) &&
+    (isStateGraph(graph) || opts.mermaidLabelBoxes)
       ? { lineHeight: 24 }
       : {}),
+    ...(opts.mermaidLabelBoxes ? { exactWidth: true } : {}),
     layoutOptions: INLINE_CENTERED_EDGE_LABEL,
   }
 }
@@ -655,6 +662,7 @@ export function mermaidToElk(
     fontSizes: FontSizes
     legacyNodeSizes?: boolean
     layoutEdgeLabelFontSize?: number
+    mermaidLabelBoxes?: boolean
   },
 ): ElkGraphNode {
   const opts = givenOpts
@@ -780,14 +788,19 @@ export function mermaidToElk(
     // wider edge-label boxes need more room than 12.2.0's (Five, Six and Nine Cluster
     // Exit Siblings match at 70; 60 fails Five and Six). Without it Nine drops to 67%
     // horizontal on the layout oracle (#2934).
-    // With mermaid's own label boxes (`layoutEdgeLabelFontSize`) the 70 is not needed: the
-    // fork's 12 puts Five, Six and Nine Cluster Exit Siblings within a few px of mermaid.
+    // With mermaid's own label boxes (`layoutEdgeLabelFontSize`) the 70 is not needed:
+    // 12 puts the ASCII hints' fans within a few px, and with `mermaidLabelBoxes`
+    // (text-width by 24px boxes) mermaid@12.3.0's own subgraph value, 20, puts Five, Six and Nine Cluster Exit
+    // Siblings within a few px of it in all four directions.
     ...(hasLabelledParallelRun(graph) &&
     usesMermaidElkPipeline(graph) &&
     graph.subgraphs.length > 0
       ? {
-          'elk.spacing.edgeEdge':
-            opts.layoutEdgeLabelFontSize === undefined ? '70' : '12',
+          'elk.spacing.edgeEdge': opts.mermaidLabelBoxes
+            ? '20'
+            : opts.layoutEdgeLabelFontSize === undefined
+              ? '70'
+              : '12',
         }
       : {}),
     'elk.layered.wrapping.strategy': 'OFF',
@@ -1074,6 +1087,7 @@ function subgraphToElk(
     fontSizes: FontSizes
     legacyNodeSizes?: boolean
     layoutEdgeLabelFontSize?: number
+    mermaidLabelBoxes?: boolean
   },
   edgesBySubgraph: Map<
     string | null,

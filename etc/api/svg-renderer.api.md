@@ -175,6 +175,7 @@ export type ElkDirection = 'DOWN' | 'UP' | 'LEFT' | 'RIGHT';
 
 // @public
 export interface ElkEdgeLabelStyle {
+    exactWidth?: boolean;
     // (undocumented)
     fontSize: number;
     // (undocumented)
